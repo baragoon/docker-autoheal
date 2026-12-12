@@ -6,9 +6,9 @@
       "customType": "regex",
       "managerFilePatterns": ["/^README\\.md$/"],
       "matchStrings": [
-        "`(?<currentValue>\\d+\\.\\d+\\.\\d+)` \\(\\*Dockerfile\\*\\)",
-        "github\\.com/baragoon/docker-autoheal/blob/(?<currentValue>\\d+\\.\\d+\\.\\d+)/Dockerfile",
-        "baragoon/autoheal:(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+        "`(?<currentValue>v?\\d+\\.\\d+\\.\\d+)` \\(\\*Dockerfile\\*\\)",
+        "github\\.com/baragoon/docker-autoheal/blob/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)/Dockerfile",
+        "baragoon/autoheal:(?<currentValue>v?\\d+\\.\\d+\\.\\d+)"
       ],
       "datasourceTemplate": "docker",
       "depNameTemplate": "baragoon/autoheal",
