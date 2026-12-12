@@ -8,7 +8,7 @@ This container is a stand-in till there is native support for [`--exit-on-unheal
 ## Supported tags and Dockerfile links
 
 - [`latest` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/main/Dockerfile)
-- [`v.1.3.0` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/v.1.3.0/Dockerfile)
+- [`v1.3.0` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/v1.3.0/Dockerfile)
 
 ![Total docker pulls](https://img.shields.io/docker/pulls/baragoon/autoheal "Total docker pulls")
 
@@ -24,7 +24,7 @@ docker run -d \
     --restart=always \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -v /var/run/docker.sock:/var/run/docker.sock \
-    baragoon/autoheal:v.1.3.0
+    baragoon/autoheal:v1.3.0
 ```
 
 #### TCP socket
@@ -36,7 +36,7 @@ docker run -d \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -e DOCKER_SOCK=tcp://$HOST:$PORT \
     -v /path/to/certs/:/certs/:ro \
-    baragoon/autoheal:v.1.3.0
+    baragoon/autoheal:v1.3.0
 ```
 
 #### TCP with mTLS (HTTPS)
@@ -53,7 +53,7 @@ docker run -d \
     -e DOCKER_SOCK=tcps://$HOST:2376 \
     -e DOCKER_TLS_VERIFY=1 \
     -v /path/to/certs/:/certs/:ro \
-    baragoon/autoheal:v.1.3.0
+    baragoon/autoheal:v1.3.0
 ```
 
 The certificates and keys need these names and resides under /certs inside the container:
@@ -99,7 +99,7 @@ services:
       replicas: 1
     environment:
       AUTOHEAL_CONTAINER_LABEL: autoheal-app
-    image: baragoon/autoheal:v.1.3.0
+    image: baragoon/autoheal:v1.3.0
     network_mode: none
     restart: always
     volumes:
