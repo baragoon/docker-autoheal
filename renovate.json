@@ -10,8 +10,9 @@
         "github\\.com/baragoon/docker-autoheal/blob/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)/Dockerfile",
         "baragoon/autoheal:(?<currentValue>v?\\d+\\.\\d+\\.\\d+)"
       ],
-      "datasourceTemplate": "docker",
-      "depNameTemplate": "baragoon/autoheal",
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "baragoon/docker-autoheal",
+      "packageNameTemplate": "baragoon/docker-autoheal",
       "versioningTemplate": "semver"
     }
   ],
@@ -23,7 +24,7 @@
   "packageRules": [
     {
       "matchManagers": ["custom.regex"],
-      "matchPackageNames": ["baragoon/autoheal"],
+      "matchPackageNames": ["baragoon/docker-autoheal"],
       "automerge": true,
       "pinDigests": false,
       "automergeType": "branch",
