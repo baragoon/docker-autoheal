@@ -19,6 +19,7 @@
     "config:best-practices",
     ":semanticCommits"
   ],
+  "semanticCommitType": "fix",
   "packageRules": [
     {
       "matchManagers": ["custom.regex"],
