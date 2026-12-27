@@ -7,8 +7,12 @@ This container is a stand-in till there is native support for [`--exit-on-unheal
 
 ## Supported tags and Dockerfile links
 
+<!-- x-release-please-start-version -->
+
 - [`latest` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/main/Dockerfile)
-- [`v1.3.1` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/v1.3.1/Dockerfile)
+- [`v1.3.2` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/v1.3.2/Dockerfile)
+
+<!-- x-release-please-end -->
 
 ![Total docker pulls](https://img.shields.io/docker/pulls/baragoon/autoheal "Total docker pulls")
 
@@ -18,17 +22,20 @@ This container is a stand-in till there is native support for [`--exit-on-unheal
 
 #### UNIX socket passthrough
 
+<!-- x-release-please-start-version -->
 ```bash
 docker run -d \
     --name autoheal \
     --restart=always \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -v /var/run/docker.sock:/var/run/docker.sock \
-    baragoon/autoheal:v1.3.1
+    baragoon/autoheal:v1.3.2
 ```
+<!-- x-release-please-end -->
 
 #### TCP socket
 
+<!-- x-release-please-start-version -->
 ```bash
 docker run -d \
     --name autoheal \
@@ -36,11 +43,13 @@ docker run -d \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -e DOCKER_SOCK=tcp://$HOST:$PORT \
     -v /path/to/certs/:/certs/:ro \
-    baragoon/autoheal:v1.3.1
+    baragoon/autoheal:v1.3.2
 ```
+<!-- x-release-please-end -->
 
 #### TCP with mTLS (HTTPS)
 
+<!-- x-release-please-start-version -->
 ```bash
 docker run -d \
     --name autoheal \
@@ -53,8 +62,9 @@ docker run -d \
     -e DOCKER_SOCK=tcps://$HOST:2376 \
     -e DOCKER_TLS_VERIFY=1 \
     -v /path/to/certs/:/certs/:ro \
-    baragoon/autoheal:v1.3.1
+    baragoon/autoheal:v1.3.2
 ```
+<!-- x-release-please-end -->
 
 The certificates and keys need these names and resides under /certs inside the container:
 
@@ -85,6 +95,7 @@ Choose one of the three alternatives:
 
 #### Docker Compose (example)
 
+<!-- x-release-please-start-version -->
 ```yaml
 services:
   app:
@@ -99,13 +110,14 @@ services:
       replicas: 1
     environment:
       AUTOHEAL_CONTAINER_LABEL: autoheal-app
-    image: baragoon/autoheal:v1.3.1
+    image: baragoon/autoheal:v1.3.2
     network_mode: none
     restart: always
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /var/run/docker.sock:/var/run/docker.sock
 ```
+<!-- x-release-please-end -->
 
 #### Optional Container Labels
 
