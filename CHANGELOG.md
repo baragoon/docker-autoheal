@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.2](https://github.com/baragoon/docker-autoheal/compare/v1.3.1...v1.3.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* update package names and datasource template in renovate.json ([a15f71c](https://github.com/baragoon/docker-autoheal/commit/a15f71ce3e9db9dde4ac006e05f9ea0c621387e8))
+* upgrade Alpine packages during image build ([#31](https://github.com/baragoon/docker-autoheal/issues/31)) ([7b29e40](https://github.com/baragoon/docker-autoheal/commit/7b29e402f654f20ee201b714f32db55b01826759))
+
+
+### Miscellaneous Chores
+
+* add release-please configuration and manifest files ([53451b9](https://github.com/baragoon/docker-autoheal/commit/53451b9ea504d35edf73eb13e5311fd27e5765fb))
+* **deps:** update dependency baragoon/docker-autoheal to v1.3.1 ([8a8f7e1](https://github.com/baragoon/docker-autoheal/commit/8a8f7e1134a75abb6208e10a018b31520c84f1af))
+
 ## [1.3.1](https://github.com/baragoon/docker-autoheal/compare/v1.3.0...v1.3.1) (2026-12-19)
 
 
