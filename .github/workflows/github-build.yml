@@ -16,10 +16,13 @@ on:
 permissions:
   contents: read
   issues: write
+  security-events: write
 
 jobs:
   multi:
     runs-on: ubuntu-latest
+    outputs:
+      scan_tag: ${{ steps.image_tags.outputs.scan_tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,17 +42,28 @@ jobs:
 
       - name: Set image tags
         id: image_tags
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+          if [[ -n "${INPUT_TAG}" ]]; then
+            VERSION="${INPUT_TAG}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             VERSION="${GITHUB_REF#refs/tags/}"
+          else
+            VERSION=""
+          fi
+
+          if [[ -n "${VERSION}" ]]; then
             {
               echo "tags<<EOF"
               echo "baragoon/autoheal:${VERSION}"
               echo "baragoon/autoheal:latest"
               echo "EOF"
             } >> "$GITHUB_OUTPUT"
+            echo "scan_tag=${VERSION}" >> "$GITHUB_OUTPUT"
           else
             echo "tags=baragoon/autoheal:latest" >> "$GITHUB_OUTPUT"
+            echo "scan_tag=latest" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build and push
@@ -61,24 +75,9 @@ jobs:
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.image_tags.outputs.tags }}
 
-      # - name: Trigger Renovate rescan
-      #   if: success()
-      #   env:
-      #     GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      #     GH_REPO: ${{ github.repository }}
-      #   run: |
-      #     num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
-      #           --json number --jq '.[0].number')
-      #     [ -z "$num" ] && { echo "No dashboard issue found"; exit 0; }
-      #     gh issue view "$num" --json body --jq .body > body.md
-      #     if grep -q -- '- \[x\] <!-- manual job -->' body.md; then
-      #       echo "Checkbox already ticked, a run is already requested"
-      #       exit 0
-      #     fi
-      #     if ! grep -q -- '- \[ \] <!-- manual job -->' body.md; then
-      #       echo "Manual job checkbox not found in issue #$num"
-      #       exit 1
-      #     fi
-      #     sed -i 's/- \[ \] <!-- manual job -->/- [x] <!-- manual job -->/' body.md
-      #     gh issue edit "$num" --body-file body.md
-      #     echo "Ticked manual job checkbox on issue #$num"
+  trivy-scan:
+    needs: multi
+    uses: ./.github/workflows/trivy-scan.yaml
+    with:
+      tag: ${{ needs.multi.outputs.scan_tag }}
+    secrets: inherit
