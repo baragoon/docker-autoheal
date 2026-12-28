@@ -10,7 +10,7 @@ This container is a stand-in till there is native support for [`--exit-on-unheal
 <!-- x-release-please-start-version -->
 
 - [`latest` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/main/Dockerfile)
-- [`v1.3.2` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/v1.3.2/Dockerfile)
+- [`v1.3.3` (*Dockerfile*)](https://github.com/baragoon/docker-autoheal/blob/v1.3.2/Dockerfile)
 
 <!-- x-release-please-end -->
 
@@ -29,7 +29,7 @@ docker run -d \
     --restart=always \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -v /var/run/docker.sock:/var/run/docker.sock \
-    baragoon/autoheal:v1.3.2
+    baragoon/autoheal:v1.3.3
 ```
 <!-- x-release-please-end -->
 
@@ -43,7 +43,7 @@ docker run -d \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -e DOCKER_SOCK=tcp://$HOST:$PORT \
     -v /path/to/certs/:/certs/:ro \
-    baragoon/autoheal:v1.3.2
+    baragoon/autoheal:v1.3.3
 ```
 <!-- x-release-please-end -->
 
@@ -62,7 +62,7 @@ docker run -d \
     -e DOCKER_SOCK=tcps://$HOST:2376 \
     -e DOCKER_TLS_VERIFY=1 \
     -v /path/to/certs/:/certs/:ro \
-    baragoon/autoheal:v1.3.2
+    baragoon/autoheal:v1.3.3
 ```
 <!-- x-release-please-end -->
 
@@ -110,7 +110,7 @@ services:
       replicas: 1
     environment:
       AUTOHEAL_CONTAINER_LABEL: autoheal-app
-    image: baragoon/autoheal:v1.3.2
+    image: baragoon/autoheal:v1.3.3
     network_mode: none
     restart: always
     volumes:
