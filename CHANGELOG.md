@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.3](https://github.com/baragoon/docker-autoheal/compare/v1.3.2...v1.3.3) (2026-12-28)
+
+
+### Miscellaneous Chores
+
+* **other:** pin trivy version on workflow and track with renovate ([3704ad4](https://github.com/baragoon/docker-autoheal/commit/3704ad40d248508886c1096dc5f4b605fc4e301e))
+* **other:** remove regex for trivi version from renovate.json ([8bae6e6](https://github.com/baragoon/docker-autoheal/commit/8bae6e6462cdf3e73d2e2c216549288b455ea6ab))
+* update and track README.md by release-please ([95b8593](https://github.com/baragoon/docker-autoheal/commit/95b8593203938921c056162a482d5e5ca37888e4))
+
 ## [1.3.2](https://github.com/baragoon/docker-autoheal/compare/v1.3.1...v1.3.2) (2026-12-27)
 
 
