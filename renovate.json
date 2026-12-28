@@ -4,30 +4,12 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^README\\.md$/"],
-      "matchStrings": [
-        "`(?<currentValue>v?\\d+\\.\\d+\\.\\d+)` \\(\\*Dockerfile\\*\\)",
-        "github\\.com/baragoon/docker-autoheal/blob/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)/Dockerfile",
-        "baragoon/autoheal:(?<currentValue>v?\\d+\\.\\d+\\.\\d+)"
-      ],
-      "datasourceTemplate": "github-tags",
-      "depNameTemplate": "baragoon/docker-autoheal",
-      "packageNameTemplate": "baragoon/docker-autoheal",
-      "versioningTemplate": "semver"
+      "managerFilePatterns": ["/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n\\s*version:\\s*['\"]?(?<currentValue>[^'\"\\s]+)"]
     }
   ],
   "extends": [
     "config:best-practices",
     ":semanticCommits"
   ],
-  "packageRules": [
-    {
-      "matchManagers": ["custom.regex"],
-      "matchPackageNames": ["baragoon/docker-autoheal"],
-      "automerge": true,
-      "pinDigests": false,
-      "automergeType": "branch",
-      "ignoreTests": true
-    }
-  ]
 }
