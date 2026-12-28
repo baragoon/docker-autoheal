@@ -3,7 +3,8 @@ name: Trivy Image Security Scan
 on:
   schedule:
     # Run every Monday at 8:00 AM UTC
-    - cron: '0 8 * * 1'
+    # - cron: '0 8 * * 1'
+    - cron: '5 16 * * 1'
   workflow_dispatch: # Allow manual trigger
 
 permissions:
